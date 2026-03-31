@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dardock — Genera Industrial 2026</title>
+<style>
+:root{--teal:#006272;--teal-l:#E6F3F5;--dark:#1A1A2E;--gray:#555;--light:#F8F9FA;--white:#fff;--brd:#E0E0E0;--green:#0F6E56;--blue:#185FA5;--purple:#534AB7;--amber:#854F0B;--coral:#993C1D}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;background:#F4F5F7;color:var(--dark);font-size:14px;line-height:1.6}
+nav{background:var(--dark);color:#fff;padding:0 28px;display:flex;align-items:center;height:50px;position:sticky;top:0;z-index:100;gap:20px}
+nav .brand{font-size:17px;font-weight:700;color:#4ECDC4;margin-right:auto;letter-spacing:1px}
+nav a{color:rgba(255,255,255,.6);text-decoration:none;font-size:12px;cursor:pointer;transition:color .15s;white-space:nowrap}
+nav a:hover,nav a.active{color:#fff}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+section{padding:44px 0}
+section:nth-child(even){background:#fff}
+.hero{background:var(--dark);color:#fff;padding:52px 0 44px}
+.brand-tag{font-size:12px;color:#4ECDC4;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px}
+.tbar{width:40px;height:4px;background:#4ECDC4;border-radius:2px;margin-bottom:20px}
+.hero h1{font-size:30px;font-weight:700;line-height:1.2;margin-bottom:8px}
+.hero-sub{font-size:15px;color:rgba(255,255,255,.55);margin-bottom:24px}
+.hero-meta{display:flex;gap:20px;flex-wrap:wrap}
+.hero-meta span{font-size:12px;color:rgba(255,255,255,.45)}
+.hero-meta strong{color:rgba(255,255,255,.9)}
+.stitle{font-size:21px;font-weight:700;color:var(--teal);margin-bottom:4px}
+.ssub{font-size:13px;color:var(--gray);margin-bottom:24px}
+.sdiv{width:32px;height:3px;background:var(--teal);border-radius:2px;margin-bottom:8px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-bottom:20px}
+.card{background:#fff;border:0.5px solid var(--brd);border-radius:10px;padding:16px}
+.cl{font-size:11px;color:var(--gray);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+.cv{font-size:22px;font-weight:700;color:var(--dark)}
+.cs{font-size:11px;color:var(--gray);margin-top:3px}
+.ct{border-left:3px solid var(--teal)}.cg{border-left:3px solid var(--green)}.cb{border-left:3px solid var(--blue)}.ca{border-left:3px solid #EF9F27}
+.tbl{width:100%;border-collapse:collapse;font-size:13px;overflow-x:auto}
+.tbl th{background:var(--dark);color:#fff;padding:9px 12px;text-align:left;font-weight:500}
+.tbl td{padding:9px 12px;border-bottom:0.5px solid var(--brd)}
+.tbl tr:nth-child(even) td{background:var(--light)}
+.tbl tr:hover td{background:var(--teal-l)}
+.tbl-wrap{overflow-x:auto;margin-bottom:16px}
+.bdg{display:inline-block;padding:2px 7px;border-radius:4px;font-size:11px;font-weight:500}
+.bt{background:var(--teal-l);color:var(--teal)}.bg{background:#EAF3DE;color:#27500A}.bb{background:#E6F1FB;color:#0C447C}.bp{background:#EEEDFE;color:#3C3489}.ba{background:#FAEEDA;color:#633806}
+/* GANTT */
+.gantt-wrap{overflow-x:auto}
+.gtbl{min-width:760px;width:100%;border-collapse:collapse;font-size:12px}
+.gtbl th{background:var(--dark);color:#fff;padding:7px 8px;font-weight:500;text-align:center}
+.gtbl td{padding:6px 8px;border-bottom:0.5px solid var(--brd)}
+.gtbl tr:nth-child(even) td{background:var(--light)}
+.gdot{width:18px;height:18px;background:var(--teal);border-radius:50%;margin:0 auto}
+.gsec td{background:var(--teal-l)!important;font-weight:600;color:var(--teal);font-size:11px;text-transform:uppercase;letter-spacing:.5px}
+.mh{background:var(--teal)!important}
+/* FUNNEL */
+.fg{display:grid;grid-template-columns:68px repeat(5,1fr);gap:5px}
+.fch{font-size:11px;font-weight:600;color:var(--gray);text-align:center;padding:6px 3px;background:var(--light);border-radius:6px;border:0.5px solid var(--brd)}
+.frl{display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;transform:rotate(180deg);font-size:11px;font-weight:600;border-radius:6px;padding:7px 0;color:#fff;letter-spacing:.4px}
+.fn{background:#fff;border:0.5px solid var(--brd);border-radius:8px;padding:9px 7px;cursor:pointer;transition:all .15s}
+.fn:hover{border-color:var(--teal);box-shadow:0 2px 8px rgba(0,98,114,.1)}
+.fnt{font-size:12px;font-weight:600;color:var(--dark);margin-bottom:2px}
+.fns{font-size:11px;color:var(--gray)}
+.fnm{display:inline-block;margin-top:5px;font-size:10px;font-weight:600;padding:2px 5px;border-radius:4px}
+.fn-t{border-color:#5DCAA5;background:#E1F5EE}.fn-t .fnt{color:#085041}.fn-t .fns{color:#0F6E56}
+.fn-b{border-color:#85B7EB;background:#E6F1FB}.fn-b .fnt{color:#0C447C}.fn-b .fns{color:#185FA5}
+.fn-p{border-color:#AFA9EC;background:#EEEDFE}.fn-p .fnt{color:#3C3489}.fn-p .fns{color:#534AB7}
+.fn-g{border-color:#97C459;background:#EAF3DE;text-align:center}.fn-g .fnt{color:#27500A}.fn-g .fns{color:#3B6D11}
+.fn-a{border-color:#EF9F27;background:#FAEEDA}.fn-a .fnt{color:#633806}.fn-a .fns{color:#854F0B}
+.fn-c{border-color:#F0997B;background:#FAECE7}.fn-c .fnt{color:#712B13}.fn-c .fns{color:#993C1D}
+.fn-d{border-style:dashed}
+.fn-cl{background:#EAF3DE;border-color:#97C459;text-align:center}.fn-cl .fnt{color:#27500A}
+.fpill{display:inline-block;font-size:10px;font-weight:600;background:#FAEEDA;color:#633806;border:0.5px solid #EF9F27;border-radius:4px;padding:2px 5px;margin-top:3px}
+.dp{background:#fff;border:0.5px solid var(--teal);border-radius:8px;padding:13px 15px;margin-top:7px;display:none;grid-column:1/-1}
+.dp.open{display:block}
+.dpt{font-size:13px;font-weight:600;color:var(--teal);margin-bottom:8px}
+.dpr{display:flex;justify-content:space-between;gap:14px;padding:5px 0;border-bottom:0.5px solid var(--brd);font-size:12px}
+.dpr:last-child{border-bottom:none}
+.dpk{color:var(--gray);flex-shrink:0}
+.dpv{font-weight:500;color:var(--dark);text-align:right}
+.fleg{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px;padding-top:10px;border-top:0.5px solid var(--brd)}
+.li{display:flex;align-items:center;gap:4px;font-size:11px;color:var(--gray)}
+.ld{width:9px;height:9px;border-radius:2px;flex-shrink:0}
+/* DASHBOARD */
+.dtabs{display:flex;gap:7px;margin-bottom:18px;flex-wrap:wrap}
+.dtab{padding:7px 14px;border-radius:6px;border:0.5px solid var(--brd);cursor:pointer;font-size:13px;font-weight:500;background:#fff;color:var(--gray);transition:all .15s}
+.dtab.active{background:var(--teal);color:#fff;border-color:var(--teal)}
+.dpage{display:none}.dpage.active{display:block}
+.kg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:18px}
+.kc{background:var(--light);border-radius:8px;padding:12px 14px}
+.kl{font-size:11px;color:var(--gray);text-transform:uppercase;letter-spacing:.4px;margin-bottom:3px}
+.kv{font-size:20px;font-weight:700;color:var(--dark)}
+.ks{font-size:11px;color:var(--gray);margin-top:2px}
+.kt .kv{color:var(--teal)}.kg2 .kv{color:var(--green)}.kb .kv{color:var(--blue)}.kam .kv{color:#BA7517}.krd .kv{color:#A32D2D}
+/* CONTRACT */
+.cl-box{background:#fff;border:0.5px solid var(--brd);border-radius:8px;padding:16px 18px;margin-bottom:10px}
+.cl-n{font-size:11px;font-weight:600;color:var(--teal);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+.cl-t{font-size:14px;font-weight:600;color:var(--dark);margin-bottom:6px}
+.cl-b{font-size:13px;color:var(--gray);line-height:1.7}
+.cl-b ul{margin-left:14px;margin-top:4px}
+.cl-b li{margin-bottom:3px}
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:28px}
+.sbox{border:0.5px solid var(--brd);border-radius:8px;padding:18px}
+.sline{border-top:1px solid var(--dark);margin:36px 0 8px}
+.sname{font-size:13px;font-weight:600;color:var(--dark);margin-top:3px}
+.slbl{font-size:12px;color:var(--gray);margin-top:5px}
+footer{background:var(--dark);color:rgba(255,255,255,.4);text-align:center;padding:22px;font-size:12px}
+footer strong{color:rgba(255,255,255,.8)}
+.top-btn{position:fixed;bottom:22px;right:22px;background:var(--teal);color:#fff;border:none;border-radius:50%;width:38px;height:38px;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;z-index:99}
+@media(max-width:680px){nav a{display:none}.fg{grid-template-columns:48px repeat(3,1fr)}.sgrid{grid-template-columns:1fr}.hero h1{font-size:22px}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="brand">DARDOCK</div>
+  <a onclick="goTo('resumen')">Resumen</a>
+  <a onclick="goTo('financiero')">Financiero</a>
+  <a onclick="goTo('gantt')">Gantt</a>
+  <a onclick="goTo('funnel')">Funnel</a>
+  <a onclick="goTo('dashboard')">Dashboard</a>
+  <a onclick="goTo('contrato')">Contrato</a>
+</nav>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="brand-tag">Dardock — Designing Stories</div>
+    <div class="tbar"></div>
+    <h1>Plan Integral de Marketing Digital 2026</h1>
+    <p class="hero-sub">Genera Industrial — Sistema de generación de demanda B2B</p>
+    <div class="hero-meta">
+      <span><strong>Cliente:</strong> Genera Industrial</span>
+      <span><strong>Sitio:</strong> tienda.generaindustrial.cl</span>
+      <span><strong>Fee:</strong> $500.000 + IVA / mes</span>
+      <span><strong>Sponsor:</strong> Fluke $300.000/mes</span>
+      <span><strong>Inicio:</strong> Abril 2026</span>
+    </div>
+  </div>
+</div>
+
+<section id="resumen">
+  <div class="wrap">
+    <div class="sdiv"></div>
+    <div class="stitle">01. Resumen ejecutivo</div>
+    <div class="ssub">Piloto de 4 meses para construir un sistema comercial digital medible, optimizable y escalable.</div>
+    <div class="cards">
+      <div class="card ct"><div class="cl">Visitas actuales</div><div class="cv">70/día</div><div class="cs">Meta: 200–300/día en 90 días</div></div>
+      <div class="card cg"><div class="cl">Leads actuales</div><div class="cv">5–10/día</div><div class="cs">Meta: 15–20/día</div></div>
+      <div class="card cb"><div class="cl">Conversión visita→lead</div><div class="cv">7–14%</div><div class="cs">Estimada — sin tracking real</div></div>
+      <div class="card ca"><div class="cl">Presupuesto total pauta</div><div class="cv">$600k</div><div class="cs">$300k base + $300k Fluke/mes</div></div>
+    </div>
+    <div class="cards">
+      <div class="card ct"><div class="cl">Principio 1</div><div class="cv" style="font-size:16px">Ser conocidos</div><div class="cs">LinkedIn + Meta + Google</div></div>
+      <div class="card cg"><div class="cl">Principio 2</div><div class="cv" style="font-size:16px">Ser confiables</div><div class="cs">Fichas técnicas + CRO</div></div>
+      <div class="card cb"><div class="cl">Principio 3</div><div class="cv" style="font-size:16px">Contestar rápido</div><div class="cs">Meta: respuesta &lt;1 hora</div></div>
+      <div class="card ca"><div class="cl">Decisión clave</div><div class="cv" style="font-size:16px">Go / No-Go</div><div class="cs">Evaluación formal al Mes 3</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="financiero">
+  <div class="wrap">
+    <div class="sdiv"></div>
+    <div class="stitle">02. Modelo financiero y escenarios</div>
+    <div class="ssub">Margen bruto 40–50% | Evaluación Go/No-Go al Mes 3 | Fee variable por cumplimiento de CPL</div>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>Escenario</th><th>Ventas objetivo/mes</th><th>Margen bruto</th><th>Marketing total</th><th>Flujo neto</th><th>Estado</th></tr></thead>
+        <tbody>
+          <tr><td><strong>AS-IS</strong></td><td>~$4.000.000</td><td>40%</td><td>$300.000</td><td>~$1.300.000</td><td><span class="bdg bt">Actual</span></td></tr>
+          <tr><td><strong>Validación</strong></td><td>$40.000.000</td><td>50%</td><td>$2.950.000</td><td>$5.850.000</td><td><span class="bdg bb">Escenario 1</span></td></tr>
+          <tr><td><strong>Escalamiento</strong></td><td>$80.000.000</td><td>50%</td><td>$5.500.000</td><td>$16.500.000</td><td><span class="bdg bg">Escenario 2</span></td></tr>
+          <tr><td><strong>Escala profesional</strong></td><td>$120.000.000</td><td>50%</td><td>$9.200.000</td><td>$27.600.000</td><td><span class="bdg bp">Escenario 3</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="cards">
+      <div class="card ct"><div class="cl">Fee agencia</div><div class="cv">$500.000</div><div class="cs">+ IVA = $595.000</div></div>
+      <div class="card cb"><div class="cl">Pauta Google Ads base</div><div class="cv">$300.000</div><div class="cs">Cuenta cliente</div></div>
+      <div class="card ca"><div class="cl">Presupuesto Fluke</div><div class="cv">$300.000</div><div class="cs">Campaña independiente [FLUKE]</div></div>
+      <div class="card cg"><div class="cl">Customer Service (escala)</div><div class="cv">$1.200.000</div><div class="cs">Se activa por volumen</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="gantt">
+  <div class="wrap">
+    <div class="sdiv"></div>
+    <div class="stitle">03. Carta Gantt operativa</div>
+    <div class="ssub">Horizonte 4 meses | Setup → Lanzamiento → Optimización → Escalamiento</div>
+    <div class="gantt-wrap">
+      <table class="gtbl">
+        <thead>
+          <tr><th style="text-align:left;min-width:210px">Actividad</th><th colspan="4" class="mh">Mes 1 — Setup</th><th colspan="4" class="mh">Mes 2 — Lanzamiento</th><th colspan="4" class="mh">Mes 3 — Optimización</th><th colspan="4" class="mh">Mes 4 — Escalamiento</th></tr>
+          <tr><th style="text-align:left">Semana →</th><th>S1</th><th>S2</th><th>S3</th><th>S4</th><th>S5</th><th>S6</th><th>S7</th><th>S8</th><th>S9</th><th>S10</th><th>S11</th><th>S12</th><th>S13</th><th>S14</th><th>S15</th><th>S16</th></tr>
+        </thead>
+        <tbody id="gb"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="funnel">
+  <div class="wrap">
+    <div class="sdiv"></div>
+    <div class="stitle">04. Industrial Lead Engine</div>
+    <div class="ssub">Haz clic en cualquier nodo para ver el detalle de la etapa</div>
+    <div class="fg">
+      <div></div>
+      <div class="fch">Búsqueda / Shopping</div>
+      <div class="fch">Redes sociales</div>
+      <div class="fch">Sitio web y CRO</div>
+      <div class="fch">CRM y automatización</div>
+      <div class="fch">Retención y reventa</div>
+
+      <div class="frl" style="background:#0F6E56">TOFU</div>
+      <div></div>
+      <div style="display:flex;flex-direction:column;gap:5px">
+        <div class="fn fn-t" onclick="td('li')"><div class="fnt">LinkedIn orgánico</div><div class="fns">Directores de proyecto</div><span class="fnm bt">Contenido técnico</span></div>
+        <div class="fn fn-t" onclick="td('meta')"><div class="fnt">Meta Ads</div><div class="fns">Ingenieros de faena</div><span class="fnm bt">Alcance + frecuencia</span></div>
+      </div>
+      <div class="fn fn-t" style="display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center"><div class="fnt" style="font-size:13px">Awareness industrial</div><div class="fns" style="margin-top:3px">Impactar antes de la búsqueda</div><span class="fnm bt" style="margin-top:7px">70 → 200 visitas/día</span></div>
+      <div></div><div></div>
+
+      <div class="frl" style="background:#185FA5">MOFU</div>
+      <div style="display:flex;flex-direction:column;gap:5px">
+        <div class="fn fn-b" onclick="td('gs')"><div class="fnt">Google Search</div><div class="fns">Intención directa</div><div class="fpill">Fluke $300k/mes</div></div>
+        <div class="fn fn-b" onclick="td('shop')"><div class="fnt">Google Shopping</div><div class="fns">Catálogo Shopify</div></div>
+      </div>
+      <div></div>
+      <div style="display:flex;flex-direction:column;gap:5px">
+        <div class="fn fn-b" onclick="td('shopify')"><div class="fnt">Shopify</div><div class="fns">Página de producto</div></div>
+        <div class="fn fn-b" onclick="td('ficha')"><div class="fnt">Ficha técnica</div><div class="fns">Lead magnet</div></div>
+        <div class="fn fn-p" onclick="td('salesiq')"><div class="fnt">Zoho SalesIQ</div><div class="fns">Rastreo visitantes</div><span class="fnm bp">Soft lead tracking</span></div>
+      </div>
+      <div class="fn fn-g" style="display:flex;flex-direction:column;justify-content:center;align-items:center;border-width:1.5px" onclick="td('lead')"><div class="fnt" style="font-size:13px">Lead calificado</div><div class="fns" style="margin-top:3px">Empresa + cargo + industria</div><span class="fnm bg" style="margin-top:7px">5 → 15 leads/día</span></div>
+      <div></div>
+
+      <div class="frl" style="background:#534AB7">BOFU</div>
+      <div></div><div></div><div></div>
+      <div style="display:flex;flex-direction:column;gap:5px">
+        <div class="fn fn-p fn-d" onclick="td('seq')"><div class="fnt">Secuencia automática</div><div class="fns">Si 24h sin cotización</div><span class="fnm bp">3 correos + WhatsApp</span></div>
+        <div class="fn fn-p" onclick="td('crm')"><div class="fnt">CRM Zoho</div><div class="fns">Gestión pipeline</div><span class="fnm" style="background:#FCEBEB;color:#791F1F">Meta: respuesta &lt;1h</span></div>
+        <div class="fn fn-c" onclick="td('cot')"><div class="fnt">Cotización</div><div class="fns">Clemente Rojas</div><span class="fnm bt">Meta: 10 cot./mes</span></div>
+        <div class="fn fn-cl"><div class="fnt">Pedido cerrado</div></div>
+      </div>
+      <div></div>
+
+      <div class="frl" style="background:#854F0B">Retención</div>
+      <div></div><div></div><div></div><div></div>
+      <div style="display:flex;flex-direction:column;gap:5px">
+        <div class="fn fn-a" onclick="td('news')"><div class="fnt">Newsletter</div><div class="fns">Segmentado por industria</div><span class="fnm ba">Repuestos + mant.</span></div>
+        <div class="fn fn-a" onclick="td('retk')"><div class="fnt">Remarketing</div><div class="fns">Meta + Google</div><span class="fnm ba">Clientes activos</span></div>
+      </div>
+
+      <div id="li" class="dp"><div class="dpt">LinkedIn orgánico</div><div class="dpr"><span class="dpk">Formato</span><span class="dpv">Publicaciones técnicas + videos cortos</span></div><div class="dpr"><span class="dpk">Audiencia</span><span class="dpv">Directores de proyecto, jefes de mantención</span></div><div class="dpr"><span class="dpk">Meta seguidores</span><span class="dpv">5.000–10.000 en 3 meses</span></div><div class="dpr"><span class="dpk">Reuniones</span><span class="dpv">Mín. 3 calificadas/semana</span></div><div class="dpr"><span class="dpk">KPI</span><span class="dpv">Alcance, interacciones, oportunidades creadas</span></div></div>
+      <div id="meta" class="dp"><div class="dpt">Meta Ads</div><div class="dpr"><span class="dpk">Rol</span><span class="dpv">Awareness y retargeting — no conversión directa</span></div><div class="dpr"><span class="dpk">Audiencias</span><span class="dpv">Visitantes web, lookalike base CRM</span></div><div class="dpr"><span class="dpk">Impactos</span><span class="dpv">Mínimo 10 antes de cotización</span></div><div class="dpr"><span class="dpk">KPI</span><span class="dpv">CPM, frecuencia, alcance único</span></div></div>
+      <div id="gs" class="dp"><div class="dpt">Google Search</div><div class="dpr"><span class="dpk">Presupuesto base</span><span class="dpv">$300.000/mes (cuenta cliente)</span></div><div class="dpr"><span class="dpk">Fluke</span><span class="dpv">$300.000/mes — campaña [FLUKE] independiente</span></div><div class="dpr"><span class="dpk">Mes 1</span><span class="dpv">Desalinización de agua</span></div><div class="dpr"><span class="dpk">Mes 2</span><span class="dpv">Hidrógeno verde</span></div><div class="dpr"><span class="dpk">Mes 3</span><span class="dpv">Montajistas</span></div></div>
+      <div id="shop" class="dp"><div class="dpt">Google Shopping</div><div class="dpr"><span class="dpk">Fuente</span><span class="dpv">Feed Shopify validado por agencia</span></div><div class="dpr"><span class="dpk">Activación</span><span class="dpv">Mes 1 Semana 4 (post feed limpio)</span></div><div class="dpr"><span class="dpk">KPI</span><span class="dpv">Impresiones catálogo, clics, ROAS Shopping</span></div></div>
+      <div id="shopify" class="dp"><div class="dpt">Shopify</div><div class="dpr"><span class="dpk">Páginas</span><span class="dpv">Producto, categoría, industria, FAQ</span></div><div class="dpr"><span class="dpk">CTAs</span><span class="dpv">"Cotizar ahora" y "Hablar con asesor"</span></div><div class="dpr"><span class="dpk">Integración</span><span class="dpv">CRM + WhatsApp + Zoho SalesIQ</span></div></div>
+      <div id="ficha" class="dp"><div class="dpt">Lead magnet — ficha técnica</div><div class="dpr"><span class="dpk">Intercambio</span><span class="dpv">Ficha a cambio de nombre, empresa, cargo, industria</span></div><div class="dpr"><span class="dpk">Entrega</span><span class="dpv">Automática por correo + CTA de cotización</span></div><div class="dpr"><span class="dpk">Registro</span><span class="dpv">Entra directo a Zoho SalesIQ con etiqueta</span></div></div>
+      <div id="salesiq" class="dp"><div class="dpt">Zoho SalesIQ</div><div class="dpr"><span class="dpk">Soft lead</span><span class="dpv">Visita >2 min + interacción chat = soft lead</span></div><div class="dpr"><span class="dpk">Trazabilidad</span><span class="dpv">Origen por canal (Google / LinkedIn / Directo) via UTM</span></div><div class="dpr"><span class="dpk">Google Ads</span><span class="dpv">Conversiones importadas para optimización de pujas</span></div><div class="dpr"><span class="dpk">KPI diferencial</span><span class="dpv">Tiempo promedio de respuesta en horas</span></div></div>
+      <div id="lead" class="dp"><div class="dpt">Lead calificado — criterios</div><div class="dpr"><span class="dpk">Datos mínimos</span><span class="dpv">Empresa, cargo, industria, producto de interés</span></div><div class="dpr"><span class="dpk">Sin estos datos</span><span class="dpv">No entra al flujo de cotización</span></div></div>
+      <div id="seq" class="dp"><div class="dpt">Secuencia automática</div><div class="dpr"><span class="dpk">Disparo</span><span class="dpv">Si no cotiza en 24h post primer contacto</span></div><div class="dpr"><span class="dpk">Correo 1 (h+25)</span><span class="dpv">Recordatorio técnico + link cotización</span></div><div class="dpr"><span class="dpk">WhatsApp (día 2)</span><span class="dpv">Mensaje personalizado con producto visto</span></div><div class="dpr"><span class="dpk">Correo 2 (día 3)</span><span class="dpv">Caso de uso en industria del lead</span></div><div class="dpr"><span class="dpk">Correo 3 (día 7)</span><span class="dpv">Consulta técnica gratuita + urgencia</span></div><div class="dpr"><span class="dpk">Vendedor</span><span class="dpv">Interviene solo si el lead responde algún impacto</span></div></div>
+      <div id="crm" class="dp"><div class="dpt">CRM Zoho</div><div class="dpr"><span class="dpk">Meta respuesta</span><span class="dpv">&lt;1 hora en horario hábil</span></div><div class="dpr"><span class="dpk">Lead scoring</span><span class="dpv">Activado en Mes 4 (post Go)</span></div><div class="dpr"><span class="dpk">Regla</span><span class="dpv">Todo lead tiene canal de origen — sin "sin origen"</span></div></div>
+      <div id="cot" class="dp"><div class="dpt">Cotización</div><div class="dpr"><span class="dpk">Responsable</span><span class="dpv">Clemente Rojas</span></div><div class="dpr"><span class="dpk">Meta mensual</span><span class="dpv">10 cotizaciones atribuibles al canal digital</span></div><div class="dpr"><span class="dpk">Tasa objetivo</span><span class="dpv">Lead → cotización ≥ 15%</span></div></div>
+      <div id="news" class="dp"><div class="dpt">Newsletter</div><div class="dpr"><span class="dpk">Frecuencia</span><span class="dpv">1 envío mensual por segmento de industria</span></div><div class="dpr"><span class="dpk">Base</span><span class="dpv">Clientes Defontana + Zoho CRM</span></div><div class="dpr"><span class="dpk">Contenido</span><span class="dpv">Repuestos, mantenimiento, novedades técnicas</span></div></div>
+      <div id="retk" class="dp"><div class="dpt">Remarketing retención</div><div class="dpr"><span class="dpk">Audiencia</span><span class="dpv">Clientes activos últimos 6 meses</span></div><div class="dpr"><span class="dpk">Objetivo</span><span class="dpv">Ticket adicional y frecuencia de compra</span></div><div class="dpr"><span class="dpk">KPI</span><span class="dpv">ROAS retención, valor ticket promedio</span></div></div>
+    </div>
+    <div class="fleg">
+      <div class="li"><div class="ld" style="background:#0F6E56"></div>TOFU</div>
+      <div class="li"><div class="ld" style="background:#185FA5"></div>MOFU</div>
+      <div class="li"><div class="ld" style="background:#534AB7"></div>BOFU</div>
+      <div class="li"><div class="ld" style="background:#854F0B"></div>Retención</div>
+      <div class="li"><div class="ld" style="background:#EF9F27;border:0.5px solid #BA7517"></div>Fluke</div>
+    </div>
+  </div>
+</section>
+
+<section id="dashboard">
+  <div class="wrap">
+    <div class="sdiv"></div>
+    <div class="stitle">05. Dashboard — Looker Studio</div>
+    <div class="ssub">Acceso 24/7 — Actualización automática — 3 páginas por perfil de lector</div>
+    <div class="dtabs">
+      <button class="dtab active" onclick="sd(0)">Vista gerencial</button>
+      <button class="dtab" onclick="sd(1)">Embudo y CRM</button>
+      <button class="dtab" onclick="sd(2)">Rendición Fluke</button>
+    </div>
+    <div id="d0" class="dpage active">
+      <div class="kg">
+        <div class="kc kt"><div class="kl">Inversión total período</div><div class="kv">$600k</div><div class="ks">Google Ads + Meta + Fluke</div></div>
+        <div class="kc kg2"><div class="kl">Ventas atribuidas</div><div class="kv">—</div><div class="ks">Shopify + GA4</div></div>
+        <div class="kc kb"><div class="kl">ROI período</div><div class="kv">—</div><div class="ks">(Ventas − Inversión) / Inversión</div></div>
+        <div class="kc kam"><div class="kl">CPL calificado</div><div class="kv">—</div><div class="ks">Base performance index</div></div>
+      </div>
+      <div class="tbl-wrap"><table class="tbl"><thead><tr><th>KPI</th><th>Fuente</th><th>Visual</th><th>Update</th></tr></thead><tbody>
+        <tr><td>Inversión total (+ Fluke)</td><td>Google Ads / Meta</td><td>Tarjeta KPI</td><td>Diaria</td></tr>
+        <tr><td>Ventas atribuidas</td><td>Shopify + GA4</td><td>Tarjeta KPI</td><td>Diaria</td></tr>
+        <tr><td>ROI del período</td><td>Calculado Looker Studio</td><td>Indicador % semáforo</td><td>Diaria</td></tr>
+        <tr><td>CPL por canal</td><td>Google Ads + Meta</td><td>Tabla comparativa</td><td>Semanal</td></tr>
+        <tr><td>% cumplimiento meta leads</td><td>GA4 + CRM</td><td>Velocímetro (gauge)</td><td>Diaria</td></tr>
+        <tr><td>Evolución ventas (4 meses)</td><td>Shopify + GA4</td><td>Gráfico línea</td><td>Mensual</td></tr>
+      </tbody></table></div>
+    </div>
+    <div id="d1" class="dpage">
+      <div class="kg">
+        <div class="kc kt"><div class="kl">Sesiones totales</div><div class="kv">—</div><div class="ks">GA4 diaria</div></div>
+        <div class="kc kg2"><div class="kl">Leads calificados</div><div class="kv">—</div><div class="ks">Zoho SalesIQ + GA4</div></div>
+        <div class="kc krd"><div class="kl">Tiempo respuesta prom.</div><div class="kv">—</div><div class="ks">Meta: &lt;1 hora</div></div>
+        <div class="kc kb"><div class="kl">Pipeline proyectado</div><div class="kv">—</div><div class="ks">Cotizaciones × ticket prom.</div></div>
+      </div>
+      <div class="tbl-wrap"><table class="tbl"><thead><tr><th>KPI</th><th>Fuente</th><th>Visual</th><th>Update</th></tr></thead><tbody>
+        <tr><td>Sesiones por canal</td><td>GA4</td><td>Torta + tabla</td><td>Diaria</td></tr>
+        <tr><td>Leads calificados vs no calificados</td><td>Zoho SalesIQ</td><td>Barra apilada</td><td>Semanal</td></tr>
+        <tr><td>Tasa visita→lead por canal</td><td>GA4 + Zoho SalesIQ</td><td>Tabla % comparativa</td><td>Semanal</td></tr>
+        <tr><td>Tasa lead→cotización</td><td>Zoho CRM</td><td>Indicador % tendencia</td><td>Semanal</td></tr>
+        <tr><td>% leads respondidos &lt;1h</td><td>Zoho SalesIQ</td><td>Indicador % con meta</td><td>Diaria</td></tr>
+        <tr><td>Origen chat SalesIQ por canal</td><td>Zoho SalesIQ — UTM</td><td>Gráfico barras</td><td>Semanal</td></tr>
+      </tbody></table></div>
+    </div>
+    <div id="d2" class="dpage">
+      <div class="kg">
+        <div class="kc" style="background:#FAEEDA"><div class="kl" style="color:#854F0B">Gasto acumulado Fluke</div><div class="kv" style="color:#633806">—</div><div class="ks" style="color:#854F0B">vs. $300.000/mes</div></div>
+        <div class="kc" style="background:#FAEEDA"><div class="kl" style="color:#854F0B">CTR anuncios Fluke</div><div class="kv" style="color:#633806">—</div><div class="ks" style="color:#854F0B">Benchmark: 2–4%</div></div>
+        <div class="kc" style="background:#FAEEDA"><div class="kl" style="color:#854F0B">Conversiones Fluke</div><div class="kv" style="color:#633806">—</div><div class="ks" style="color:#854F0B">GA4 + Google Ads</div></div>
+        <div class="kc" style="background:#FAEEDA"><div class="kl" style="color:#854F0B">Clics productos Fluke</div><div class="kv" style="color:#633806">—</div><div class="ks" style="color:#854F0B">Por grupo de anuncios</div></div>
+      </div>
+      <div class="tbl-wrap"><table class="tbl"><thead><tr><th style="background:#854F0B">KPI</th><th style="background:#854F0B">Fuente</th><th style="background:#854F0B">Visual</th><th style="background:#854F0B">Update</th></tr></thead><tbody>
+        <tr><td>Gasto acumulado vs presupuesto</td><td>Google Ads — etiqueta [FLUKE]</td><td>Barra progreso</td><td>Diaria</td></tr>
+        <tr><td>CTR anuncios técnicos</td><td>Google Ads [FLUKE]</td><td>Indicador % benchmark</td><td>Semanal</td></tr>
+        <tr><td>Top keywords Fluke</td><td>Google Ads — búsquedas</td><td>Ranking top 10</td><td>Mensual</td></tr>
+        <tr><td>CPC promedio vs benchmark</td><td>Google Ads [FLUKE]</td><td>Tabla comparativa</td><td>Mensual</td></tr>
+        <tr><td>Boleta del período</td><td>Google Ads exportación</td><td>Link adjunto</td><td>Mensual</td></tr>
+      </tbody></table></div>
+      <div style="margin-top:14px;padding:12px 14px;background:#FAEEDA;border-left:3px solid #EF9F27;border-radius:0 8px 8px 0;font-size:12px;color:#633806"><strong>Protocolo de rendición:</strong> Al cierre de cada mes Dardock entrega reporte [FLUKE] + boleta Google Ads. El gasto coincide exactamente con la factura de la plataforma.</div>
+    </div>
+  </div>
+</section>
+
+<section id="contrato">
+  <div class="wrap">
+    <div class="sdiv"></div>
+    <div class="stitle">06. Acuerdo comercial</div>
+    <div class="ssub">Contrato de prestación de servicios — Dardock / Genera Industrial — Abril 2026</div>
+    <div class="cl-box"><div class="cl-n">Cláusula 1</div><div class="cl-t">Objeto del contrato</div><div class="cl-b">Prestación de servicios de marketing digital, generación de demanda y administración de pauta: gestión de campañas Google Ads y Meta Ads, implementación de tracking (GA4, Pixel Meta, Zoho SalesIQ), diseño de flujos de automatización comercial, administración del presupuesto Fluke, dashboard de performance y gobernanza comercial semanal y mensual.</div></div>
+    <div class="cl-box"><div class="cl-n">Cláusula 2</div><div class="cl-t">Vigencia</div><div class="cl-b">Duración inicial de 4 meses desde la firma. Evaluación Go/No-Go al Mes 3. Si se aprueba, renovación automática mensual salvo aviso de término con 30 días de anticipación.</div></div>
+    <div class="cl-box"><div class="cl-n">Cláusula 3</div><div class="cl-t">Honorarios y forma de pago</div><div class="cl-b">Fee mensual fijo de <strong>$500.000 + IVA = $595.000</strong>. Pago dentro de los primeros 5 días hábiles de cada mes contra factura electrónica. Las inversiones en pauta son adicionales y se cargan directamente a la cuenta del cliente.</div></div>
+    <div class="cl-box"><div class="cl-n">Cláusula 4</div><div class="cl-t">Gestión presupuesto sponsor Fluke</div><div class="cl-b">Dardock administra los $300.000 CLP mensuales de Fluke bajo campaña independiente con etiqueta [FLUKE]. Rendición mensual con reporte + boleta de plataforma que el cliente presenta ante el sponsor.</div></div>
+    <div class="cl-box"><div class="cl-n">Cláusula 5</div><div class="cl-t">Propiedad de cuentas y datos</div><div class="cl-b">Todas las cuentas (Google Ads, GA4, GTM, Meta Business Suite, Pixel, Zoho SalesIQ) son propiedad exclusiva del cliente. Dardock devuelve todos los accesos al término del contrato en un plazo de 5 días hábiles.</div></div>
+    <div class="cl-box"><div class="cl-n">Cláusula 6</div><div class="cl-t">Performance Index</div><div class="cl-b">Fee ajustable al alza trimestralmente según CPL (Costo por Lead Calificado). Umbrales y porcentajes definidos como Anexo 1 al cierre del Mes 2.</div></div>
+    <div class="cl-box"><div class="cl-n">Cláusulas 7–10</div><div class="cl-t">Obligaciones, confidencialidad y terminación</div><div class="cl-b"><ul><li>Dardock entrega reporte mensual dentro de los primeros 5 días hábiles.</li><li>El cliente designa responsable interno para gestión de leads (Clemente Rojas).</li><li>Confidencialidad sobre información comercial por 2 años post-término.</li><li>Aviso de término: 30 días de anticipación por cualquiera de las partes.</li></ul></div></div>
+    <div class="sgrid">
+      <div class="sbox"><div class="cl-n">Prestador</div><div class="sline"></div><div class="sname">Dardock Agencia de Marketing Digital</div><div class="slbl">Nombre: ___________________________</div><div class="slbl">RUT: ______________________________</div><div class="slbl">Fecha: _____________________________</div></div>
+      <div class="sbox"><div class="cl-n">Cliente</div><div class="sline"></div><div class="sname">Genera Industrial</div><div class="slbl">Nombre: ___________________________</div><div class="slbl">RUT: ______________________________</div><div class="slbl">Fecha: _____________________________</div></div>
+    </div>
+  </div>
+</section>
+
+<footer><strong>DARDOCK</strong> — Designing Stories &nbsp;|&nbsp; contacto@dardock.cl &nbsp;|&nbsp; Documento confidencial — Genera Industrial 2026</footer>
+<button class="top-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+var gd=[
+  {s:"TRACKING & MEDICIÓN"},
+  {n:"Auditoría sitio actual",w:[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]},
+  {n:"GA4 + eventos conversión",w:[1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0]},
+  {n:"Pixel Meta + audiencias",w:[1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0]},
+  {n:"Conversiones Google Ads",w:[0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0]},
+  {n:"Zoho SalesIQ → Google Ads",w:[0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0]},
+  {n:"Dashboard Looker Studio",w:[0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0]},
+  {s:"GOOGLE ADS"},
+  {n:"Estructura campañas Search",w:[0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0]},
+  {n:"Search — Desalinización",w:[0,0,1,1,1,1,1,1,0,0,0,0,0,0,0,0]},
+  {n:"Search — Hidrógeno Verde",w:[0,0,0,0,1,1,1,1,0,0,0,0,0,0,0,0]},
+  {n:"Search — Montajistas",w:[0,0,0,0,0,0,0,0,1,1,1,1,0,0,0,0]},
+  {n:"Feed Shopify → Shopping",w:[0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0]},
+  {n:"Google Shopping activo",w:[0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1]},
+  {n:"Negativas + ajuste pujas",w:[0,0,0,0,0,1,1,0,0,1,1,0,0,1,1,0]},
+  {s:"FLUKE SPONSOR"},
+  {n:"Setup campaña [FLUKE]",w:[0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0]},
+  {n:"Pauta Fluke $300k/mes",w:[0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1]},
+  {n:"Rendición Fluke mensual",w:[0,0,0,1,0,0,0,1,0,0,0,1,0,0,0,1]},
+  {s:"META ADS & REMARKETING"},
+  {n:"Audiencias retargeting",w:[0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0]},
+  {n:"Meta remarketing visitantes",w:[0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1]},
+  {n:"Secuencias remarketing din.",w:[0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1]},
+  {s:"CRO & FUNNEL WEB"},
+  {n:"Diagnóstico UX + quick wins",w:[1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0]},
+  {n:"CTAs + formularios industria",w:[0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0]},
+  {n:"Optimización landing pages",w:[0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1]},
+  {s:"AUTOMATIZACIÓN CRM"},
+  {n:"Mapeo flujo lead + CRM",w:[1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0]},
+  {n:"Flujo automático lead→cot.",w:[0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0]},
+  {n:"Secuencias seguimiento",w:[0,0,0,0,1,1,1,1,0,0,0,0,0,0,0,0]},
+  {n:"Cotización PDF + CRM",w:[0,0,0,0,0,0,0,0,1,1,1,1,0,0,0,0]},
+  {n:"Lead scoring Zoho",w:[0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1]},
+  {s:"GOBERNANZA"},
+  {n:"Reunión operativa semanal",w:[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]},
+  {n:"Reporte mensual ejecutivo",w:[0,0,0,1,0,0,0,1,0,0,0,1,0,0,0,1]},
+  {n:"HITO Go/No-Go (Mes 3)",w:[0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0]},
+];
+var gb=document.getElementById('gb');
+gd.forEach(function(r){
+  var tr=document.createElement('tr');
+  if(r.s){
+    tr.className='gsec';
+    var td=document.createElement('td');
+    td.colSpan=17;td.textContent=r.s;
+    tr.appendChild(td);
+  } else {
+    var td0=document.createElement('td');td0.textContent=r.n;tr.appendChild(td0);
+    r.w.forEach(function(v){
+      var td=document.createElement('td');td.style.textAlign='center';
+      if(v){var d=document.createElement('div');d.className='gdot';td.appendChild(d);}
+      tr.appendChild(td);
+    });
+  }
+  gb.appendChild(tr);
+});
+function td(id){var el=document.getElementById(id);var o=el.classList.contains('open');document.querySelectorAll('.dp.open').forEach(function(p){p.classList.remove('open')});if(!o)el.classList.add('open');}
+function sd(i){document.querySelectorAll('.dpage').forEach(function(p,j){p.classList.toggle('active',j===i)});document.querySelectorAll('.dtab').forEach(function(t,j){t.classList.toggle('active',j===i)});}
+function goTo(id){document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'});document.querySelectorAll('nav a').forEach(function(a){a.classList.remove('active')});}
+</script>
+</body>
+</html>
